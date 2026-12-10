@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест · Жазықтықты түрлендіру · Геометрия 9Ә</title>
+<style>
+
+  :root{
+    --ink:#1f2933; --muted:#5b6672; --line:#d6dae0; --bg:#f3f4f6; --card:#ffffff;
+    --acc:#1f3a5f; --acc2:#e8eef6; --blue:#1d4ed8; --red:#a61b1b; --ok:#1e6b3a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0}
+  main{max-width:960px;margin:0 auto;padding:20px 14px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 28px}
+  [hidden]{display:none!important}
+
+  /* Бастапқы бет */
+  .doc-head{text-align:center;border-bottom:2px solid var(--acc);padding-bottom:14px;margin-bottom:18px}
+  .doc-head .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .doc-head h1{font-size:24px;margin:6px 0 4px;color:var(--acc)}
+  .doc-head .sub{font-family:Georgia,serif;font-size:17px}
+  table.info{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
+  table.info td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+  table.info td:first-child{width:200px;font-weight:600;background:#f8f9fa}
+  .form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:8px 0 18px}
+  .form label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+  .form input,.form select{width:100%;padding:10px 11px;border:1px solid #b9c0c9;border-radius:4px;font:inherit;background:#fff}
+  .form input:focus,.form select:focus,.num:focus{outline:2px solid #9db4d3;border-color:var(--acc)}
+  .f-name{grid-column:1/-1}
+  .rules{border-left:3px solid var(--acc);background:#f8f9fb;padding:10px 14px;font-size:14.5px;margin-bottom:20px}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+  .rules b.warn{color:var(--red)}
+  .btn{display:inline-block;border:1px solid var(--acc);background:var(--acc);color:#fff;font:600 15px/1 inherit;font-family:inherit;padding:12px 22px;border-radius:4px;cursor:pointer}
+  .btn:disabled{background:#c4cad2;border-color:#c4cad2;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--acc)}
+  .btn.ghost:disabled{color:#a3abb5;border-color:#d0d5db;background:#fff}
+  .right{text-align:right}
+
+  /* Жоғарғы жолақ */
+  .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  .top .in{max-width:960px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .top .ttl{font-family:Georgia,serif;font-weight:700;color:var(--acc)}
+  .top .who{color:var(--muted);font-size:14px;flex:1}
+  .timer{font:700 20px/1 "Consolas","Courier New",monospace;border:1px solid var(--line);padding:7px 12px;border-radius:4px;min-width:92px;text-align:center}
+  .timer.low{color:var(--red);border-color:var(--red)}
+  .leaves{font-size:13px;color:var(--red);font-weight:600}
+
+  .steps{display:flex;gap:6px;margin:0 0 14px}
+  .steps button{flex:1;border:1px solid var(--line);background:#fff;padding:8px 6px;font:13px inherit;font-family:inherit;color:var(--muted);cursor:pointer;border-radius:4px}
+  .steps button.cur{border-color:var(--acc);color:var(--acc);font-weight:700;background:var(--acc2)}
+  .steps button.done{color:var(--ink)}
+  .steps button.done::after{content:" ✓";color:var(--ok)}
+
+  .task-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;gap:10px}
+  .task-h h2{font-size:20px;color:var(--acc)}
+  .task-h .pts{font-size:14px;color:var(--muted);white-space:nowrap}
+  .cond{font-size:16.5px;margin:0 0 14px}
+  .sub{border-top:1px dashed var(--line);padding:14px 0 6px}
+  .sq{margin-bottom:10px}
+  .sq .pt{float:right;color:var(--muted);font-size:13px;margin-left:10px}
+  .figwrap{text-align:center;margin:6px 0 14px}
+  svg.fig{width:100%;height:auto;display:block;margin:0 auto}
+  svg .gl{stroke:#d9dde3;stroke-width:1}
+  svg .gb{stroke:#7c8692;stroke-width:1.2}
+  svg text{font-family:Georgia,"Times New Roman",serif}
+
+  .opts{display:grid;gap:10px}
+  .opts.g2{grid-template-columns:1fr 1fr}
+  .opts.g3{grid-template-columns:1fr 1fr 1fr}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:5px;padding:10px 12px;cursor:pointer;background:#fff;user-select:none}
+  .opt:hover{border-color:#9aa6b4}
+  .opt.sel{border-color:var(--acc);background:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
+  .opt .mk{font-weight:700;color:var(--acc);min-width:22px}
+  .opt .oc{flex:1;min-width:0}
+  .opt .oc svg{max-width:100%}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-family:Georgia,serif}
+  .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+  .fr>span:last-child{padding:0 3px}
+  .ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:Georgia,serif;font-size:17px}
+  .num{width:120px;padding:8px 10px;border:1px solid #b9c0c9;border-radius:4px;font:16px "Segoe UI",Arial,sans-serif}
+  .num.s{width:72px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+
+  .nav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+
+  /* Нәтиже */
+  .res-score{font-family:Georgia,serif;font-size:42px;color:var(--acc);text-align:center;margin:10px 0 2px}
+  .res-cap{text-align:center;color:var(--muted);margin-bottom:16px}
+  table.res{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+  table.res th,table.res td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  table.res th{background:#f8f9fa}
+  table.res td.c{text-align:center;width:110px}
+  .sent{margin-top:14px;padding:10px 14px;border-left:3px solid var(--ok);background:#f2f8f4;font-size:14.5px}
+  .sent.err{border-color:var(--red);background:#fbf2f2}
+
+  /* Модаль */
+  .modal{position:fixed;inset:0;background:rgba(20,28,38,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal .box{background:#fff;max-width:480px;width:100%;border-radius:6px;border-top:4px solid var(--acc);padding:22px 24px}
+  .modal .box.warn{border-top-color:var(--red)}
+  .modal h3{font-size:19px;margin-bottom:10px}
+  .modal .box.warn h3{color:var(--red)}
+  .modal p{margin:0 0 10px}
+  .modal .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+
+  @media (max-width:720px){
+    .card{padding:18px 16px}
+    .form{grid-template-columns:1fr}
+    .opts.g2,.opts.g3{grid-template-columns:1fr}
+    table.info td:first-child{width:130px}
+    .steps button{font-size:12px;padding:7px 2px}
+  }
+
+  .qnav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:0 0 14px}
+  .qnav button{border:1px solid var(--line);background:#fff;padding:8px 0;font:600 14px inherit;font-family:inherit;color:var(--muted);cursor:pointer;border-radius:4px}
+  .qnav button.cur{border-color:var(--acc);color:var(--acc);background:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
+  .qnav button.done{color:#fff;background:#4a6584;border-color:#4a6584}
+  .qnav button.done.cur{background:var(--acc);color:#fff}
+  .qtext{font-size:17px;margin:0 0 14px}
+  .res .ok{color:var(--ok);font-weight:700}
+  .res .no{color:var(--red);font-weight:700}
+  @media (max-width:720px){ .qnav{grid-template-columns:repeat(5,1fr)} }
+</style>
+</head>
+<body>
+
+<header class="top" id="top" hidden>
+  <div class="in">
+    <div class="ttl">Тест · Геометрия</div>
+    <div class="who" id="who"></div>
+    <div class="leaves" id="leaves"></div>
+    <div class="timer" id="timer">20:00</div>
+  </div>
+</header>
+
+<main>
+  <section id="start" class="card">
+    <div class="doc-head">
+      <div class="kicker">Тақырыптық тест</div>
+      <h1>«Жазықтықты түрлендіру»</h1>
+      <div class="sub">Пән: Геометрия · 9-сынып</div>
+    </div>
+
+    <table class="info">
+      <tr><td>Тақырып</td><td>Қозғалыс және оның қасиеттері. Гомотетия және оның қасиеттері. Ұқсас фигуралар және олардың қасиеттері. Үшбұрыштар ұқсастығының белгілері.</td></tr>
+      <tr><td>Оқу мақсаттары</td><td>9.1.4.8, 9.1.4.9, 9.1.4.11, 9.1.4.15, 9.1.4.17</td></tr>
+      <tr><td>Сұрақ саны</td><td>10 сұрақ, әрқайсысы 1 балл · барлығы <b>10 балл</b></td></tr>
+      <tr><td>Орындау уақыты</td><td>20 минут</td></tr>
+      <tr><td>Мұғалім</td><td>математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</td></tr>
+    </table>
+
+    <div class="form">
+      <div class="f-name">
+        <label for="fName">Аты-жөні (тегі және аты)</label>
+        <input id="fName" type="text" placeholder="Введите ФИ" autocomplete="off">
+      </div>
+      <div>
+        <label for="fClass">Сынып</label>
+        <select id="fClass"><option value="">— таңдаңыз —</option><option value="9Ә">9Ә</option></select>
+      </div>
+      <div>
+        <label for="fVar">Нұсқа</label>
+        <select id="fVar"><option value="">— таңдаңыз —</option><option value="1">1-нұсқа</option><option value="2">2-нұсқа</option></select>
+      </div>
+    </div>
+
+    <div class="rules">
+      <b>Тест ережелері</b>
+      <ul>
+        <li>Жалпы уақыт — 20 минут. Уақыт біткенде жұмыс автоматты түрде тапсырылады.</li>
+        <li>Сұрақтар арасында нөмірлер немесе «Алдыңғы / Келесі» батырмалары арқылы ауысуға болады.</li>
+        <li>Сандық жауапты ондық бөлшек (9,6) немесе жай бөлшек (5/4) түрінде жазуға болады.</li>
+        <li><b class="warn">Тест кезінде қойындыны жасыруға немесе басқа терезеге өтуге болмайды.</b> Әр шығу тіркеледі және қорытынды баға әр жағдай үшін 1 балға төмендетіледі.</li>
+      </ul>
+    </div>
+    <div class="right"><button class="btn" id="btnStart" disabled>Келесі</button></div>
+  </section>
+
+  <section id="test" hidden>
+    <div class="qnav" id="qnav"></div>
+    <div class="card" id="page"></div>
+    <div class="nav">
+      <button class="btn ghost" id="btnPrev">← Алдыңғы</button>
+      <button class="btn" id="btnNext">Келесі →</button>
+    </div>
+  </section>
+
+  <section id="result" class="card" hidden></section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="box" id="mbox"></div></div>
+
+<script>
+/* ================== БАПТАУЛАР ================== */
+// Apps Script веб-қолданбасының URL мекенжайын осында қойыңыз:
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyBawnyK0tG0C9i5nGq1dZVn9Na2LIimv91KVshXWYBzTZkDpKomAWiSDcgeBDorn55FA/exec';
+const MAX_SCORE  = 10;
+const DURATION   = 20 * 60;   // секунд
+const PENALTY    = 1;         // әр шығу үшін айып балл
+
+/* ================== СЫЗБАЛАР ================== */
+const DARK = '#1f2933', BLUE = '#1d4ed8', RED = '#a61b1b';
+
+function gsvg(o){
+  const s = o.s || 20, L = 16, T = 14, R = 18, B = 16;
+  const W = L + o.nx*s + R, H = T + o.ny*s + B;
+  const X = x => L + x*s, Y = y => T + (o.ny - y)*s;
+  let g = '';
+  for (let i=0;i<=o.nx;i++) g += `<line class="gl" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(o.ny)}"/>`;
+  for (let j=0;j<=o.ny;j++) g += `<line class="gl" x1="${X(0)}" y1="${Y(j)}" x2="${X(o.nx)}" y2="${Y(j)}"/>`;
+  (o.polys||[]).forEach(pl=>{
+    const P = pl.p.map(([x,y])=>[X(x),Y(y)]); const c = pl.c || DARK;
+    g += `<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${c}" fill-opacity=".08" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    const cx = P.reduce((a,p)=>a+p[0],0)/P.length, cy = P.reduce((a,p)=>a+p[1],0)/P.length;
+    P.forEach((p,i)=>{
+      const dx=p[0]-cx, dy=p[1]-cy, d=Math.hypot(dx,dy)||1;
+      g += `<circle cx="${p[0]}" cy="${p[1]}" r="2.4" fill="${c}"/>`;
+      g += `<text x="${(p[0]+dx/d*13).toFixed(1)}" y="${(p[1]+dy/d*13+5).toFixed(1)}" font-size="14" text-anchor="middle" fill="${c}">${pl.l[i]}</text>`;
+    });
+  });
+  (o.pts||[]).forEach(pt=>{
+    g += `<circle cx="${X(pt.p[0])}" cy="${Y(pt.p[1])}" r="3.4" fill="${RED}"/>`;
+    g += `<text x="${X(pt.p[0])+7}" y="${Y(pt.p[1])-6}" font-size="14" fill="${RED}" font-weight="700">${pt.l}</text>`;
+  });
+  return `<svg class="fig" viewBox="0 0 ${W} ${H}" style="max-width:${W}px">${g}</svg>`;
+}
+const TX = (x,y,t,a='middle',c=DARK,fs=16)=>`<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${a}" fill="${c}" font-style="italic">${t}</text>`;
+
+// Гомотетия: O, A, A₁ бір сәуледе
+function figHomothety(k, oa){
+  const O=[30,140], dir=[1,-0.32], len1=300/k, len2=300;
+  const A=[O[0]+dir[0]*len1, O[1]+dir[1]*len1], A1=[O[0]+dir[0]*len2, O[1]+dir[1]*len2];
+  const B=[O[0]+len1*0.95, O[1]+len1*0.05], B1=[O[0]+len2*0.95, O[1]+len2*0.05];
+  let s = `<svg class="fig" viewBox="0 0 400 200" style="max-width:400px">`;
+  s += `<line x1="${O[0]}" y1="${O[1]}" x2="${A1[0]+20}" y2="${A1[1]-6.4}" stroke="#9aa3ad" stroke-width="1"/>`;
+  s += `<line x1="${O[0]}" y1="${O[1]}" x2="${B1[0]+20}" y2="${B1[1]+1}" stroke="#9aa3ad" stroke-width="1"/>`;
+  s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${DARK}" stroke-width="2"/>`;
+  s += `<line x1="${A1[0]}" y1="${A1[1]}" x2="${B1[0]}" y2="${B1[1]}" stroke="${BLUE}" stroke-width="2"/>`;
+  [[O,'O',RED],[A,'A',DARK],[A1,'A₁',BLUE],[B,'B',DARK],[B1,'B₁',BLUE]].forEach(([p,l,c],i)=>{
+    s += `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${c}"/>`;
+    s += TX(p[0]+(i===0?-4:0), p[1]+(l.startsWith('B')?20:-10), l, i===0?'end':'middle', c);
+  });
+  return s + `</svg>`;
+}
+// Тікбұрышты үшбұрыш, гипотенузаға түсірілген биіктік
+function figAltitude(p,q){
+  const u = 360/(p+q), hx = 20+p*u, h = Math.sqrt(p*q)*u, gy = 175;
+  const C=[hx, gy-h];
+  let s = `<svg class="fig" viewBox="0 -22 400 227" style="max-width:420px">`;
+  s += `<polygon points="20,${gy} 380,${gy} ${C[0]},${C[1]}" fill="${DARK}" fill-opacity=".05" stroke="${DARK}" stroke-width="1.8"/>`;
+  s += `<line x1="${hx}" y1="${gy}" x2="${C[0]}" y2="${C[1]}" stroke="${BLUE}" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+  s += `<polyline points="${hx},${gy-10} ${hx+10},${gy-10} ${hx+10},${gy}" fill="none" stroke="${DARK}"/>`;
+  s += TX(12,gy+18,'A') + TX(388,gy+18,'B') + TX(hx,C[1]-8,'C') + TX(hx,gy+18,'H');
+  s += TX((20+hx)/2, gy-6, p+' см','middle',RED,14) + TX((hx+380)/2, gy-6, q+' см','middle',RED,14);
+  return s + `</svg>`;
+}
+// Адам мен ағаштың көлеңкелері
+function figShadow(){
+  const gy=170;
+  let s = `<svg class="fig" viewBox="0 0 440 195" style="max-width:440px">`;
+  s += `<line x1="10" y1="${gy}" x2="430" y2="${gy}" stroke="${DARK}" stroke-width="1.5"/>`;
+  // адам
+  s += `<line x1="40" y1="${gy}" x2="40" y2="${gy-50}" stroke="${DARK}" stroke-width="3"/>`;
+  s += `<line x1="40" y1="${gy-50}" x2="102" y2="${gy}" stroke="${RED}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  s += `<line x1="40" y1="${gy}" x2="102" y2="${gy}" stroke="#6b7280" stroke-width="5" opacity=".45"/>`;
+  s += TX(30,gy-22,'адам','end',DARK,13);
+  // ағаш
+  s += `<line x1="180" y1="${gy}" x2="180" y2="${gy-140}" stroke="${DARK}" stroke-width="3.5"/>`;
+  s += `<circle cx="180" cy="${gy-140}" r="16" fill="#e5e7e3" stroke="#8b9188"/>`;
+  s += `<line x1="180" y1="${gy-140}" x2="420" y2="${gy}" stroke="${RED}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  s += `<line x1="180" y1="${gy}" x2="420" y2="${gy}" stroke="#6b7280" stroke-width="5" opacity=".45"/>`;
+  s += TX(170,gy-70,'ағаш','end',DARK,13);
+  s += TX(71,gy+18,'көлеңке','middle','#5b6672',12) + TX(300,gy+18,'көлеңке','middle','#5b6672',12);
+  return s + `</svg>`;
+}
+const vec = n => `<span style="position:relative;display:inline-block;font-style:italic">${n}<span style="position:absolute;left:0;right:0;top:-.55em;text-align:center;font-style:normal;font-size:.8em">→</span></span>`;
+const TYPES = ['Осьтік симметрия','Центрлік симметрия','Параллель көшіру','Бұру'];
+
+/* ================== НҰСҚАЛАР ================== */
+const VAR = {
+  1: [
+    {q:'A(3; −5) нүктесіне <i>Ox</i> осіне қатысты симметриялы нүктенің координаталарын табыңыз.',
+     opts:['(−3; −5)','(3; 5)','(−3; 5)','(−5; 3)'], c:1},
+    {q:'Суретте ABC үшбұрышы және оның бейнесі A₁B₁C₁ үшбұрышы берілген. ABC үшбұрышы A₁B₁C₁ үшбұрышына қандай түрлендіру арқылы бейнеленген?',
+     fig:()=>gsvg({nx:10,ny:7,s:30,polys:[{p:[[1,1],[3,4],[4,1]],l:['A','B','C']},{p:[[6,3],[8,6],[9,3]],l:['A₁','B₁','C₁'],c:BLUE}]}),
+     opts:TYPES, c:2},
+    {q:'M(−2; 7) нүктесіне координаталар басына қатысты симметриялы нүктені табыңыз.',
+     opts:['(2; 7)','(−2; −7)','(2; −7)','(7; −2)'], c:2},
+    {q:`B(2; 4) нүктесі ${vec('a')}(3; −1) векторы бойынша параллель көшірілді. Бейненің координаталарын табыңыз.`,
+     opts:['(−1; 5)','(5; 3)','(6; −4)','(5; 5)'], c:1},
+    {q:'K(4; 1) нүктесі координаталар басын центр етіп, сағат тіліне қарсы 90°-қа бұрылды. Бейненің координаталарын табыңыз.',
+     opts:['(1; −4)','(−4; 1)','(−1; 4)','(4; −1)'], c:2},
+    {q:'O центрлі, <i>k</i> = 3 коэффициентті гомотетия A нүктесін A₁ нүктесіне бейнелейді. OA = 4 см болса, OA₁ кесіндісінің ұзындығын табыңыз.',
+     fig:()=>figHomothety(3), num:12, pre:'OA₁ =', unit:'см'},
+    {q:'Центрі координаталар басында, коэффициенті <i>k</i> = −2 гомотетияда P(1; −3) нүктесі қай нүктеге бейнеленеді?',
+     opts:['(2; −6)','(−1; 3)','(−2; 6)','(−2; −6)'], c:2},
+    {q:'ABC тікбұрышты үшбұрышының (∠C = 90°) тік бұрышының төбесінен жүргізілген CH биіктігі гипотенузаны AH = 4 см және HB = 9 см кесінділерге бөледі. CH биіктігін табыңыз.',
+     fig:()=>figAltitude(4,9), num:6, pre:'CH =', unit:'см'},
+    {q:'Бойы 1,6 м адамның көлеңкесінің ұзындығы 2 м. Дәл сол уақытта ағаштың көлеңкесінің ұзындығы 12 м. Ағаштың биіктігін табыңыз.',
+     fig:figShadow, num:9.6, pre:'h =', unit:'м'},
+    {q:'Екі ұқсас үшбұрыштың аудандары 18 см² және 50 см². Бірінші үшбұрыштың бір қабырғасы 6 см. Екінші үшбұрыштың оған сәйкес қабырғасын табыңыз.',
+     num:10, pre:'a₂ =', unit:'см'}
+  ],
+  2: [
+    {q:'A(−4; 2) нүктесіне <i>Oy</i> осіне қатысты симметриялы нүктенің координаталарын табыңыз.',
+     opts:['(−4; −2)','(4; −2)','(2; −4)','(4; 2)'], c:3},
+    {q:'Суретте ABC үшбұрышы, оның бейнесі A₁B₁C₁ үшбұрышы және O нүктесі берілген. ABC үшбұрышы A₁B₁C₁ үшбұрышына қандай түрлендіру арқылы бейнеленген?',
+     fig:()=>gsvg({nx:10,ny:8,s:30,pts:[{p:[5,4],l:'O'}],polys:[{p:[[1,5],[3,7],[4,5]],l:['A','B','C']},{p:[[9,3],[7,1],[6,3]],l:['A₁','B₁','C₁'],c:BLUE}]}),
+     opts:TYPES, c:1},
+    {q:'N(5; −3) нүктесіне координаталар басына қатысты симметриялы нүктені табыңыз.',
+     opts:['(−5; 3)','(5; 3)','(−5; −3)','(−3; 5)'], c:0},
+    {q:`C(3; −1) нүктесі ${vec('a')}(−2; 5) векторы бойынша параллель көшірілді. Бейненің координаталарын табыңыз.`,
+     opts:['(5; −6)','(1; 4)','(−5; 6)','(1; −6)'], c:1},
+    {q:'K(2; 5) нүктесі координаталар басын центр етіп, сағат тілімен 90°-қа бұрылды. Бейненің координаталарын табыңыз.',
+     opts:['(−5; 2)','(−2; 5)','(5; −2)','(2; −5)'], c:2},
+    {q:'O центрлі, <i>k</i> = 2,5 коэффициентті гомотетия A нүктесін A₁ нүктесіне бейнелейді. OA = 6 см болса, OA₁ кесіндісінің ұзындығын табыңыз.',
+     fig:()=>figHomothety(2.5), num:15, pre:'OA₁ =', unit:'см'},
+    {q:'Центрі координаталар басында, коэффициенті <i>k</i> = 3 гомотетияда P(−2; 1) нүктесі қай нүктеге бейнеленеді?',
+     opts:['(−6; 3)','(6; −3)','(1; −2)','(−6; −3)'], c:0},
+    {q:'ABC тікбұрышты үшбұрышының (∠C = 90°) тік бұрышының төбесінен жүргізілген CH биіктігі гипотенузаны AH = 2 см және HB = 8 см кесінділерге бөледі. CH биіктігін табыңыз.',
+     fig:()=>figAltitude(2,8), num:4, pre:'CH =', unit:'см'},
+    {q:'Бойы 1,8 м адамның көлеңкесінің ұзындығы 1,2 м. Дәл сол уақытта ағаштың көлеңкесінің ұзындығы 8 м. Ағаштың биіктігін табыңыз.',
+     fig:figShadow, num:12, pre:'h =', unit:'м'},
+    {q:'Екі ұқсас үшбұрыштың аудандары 32 см² және 18 см². Бірінші үшбұрыштың бір қабырғасы 8 см. Екінші үшбұрыштың оған сәйкес қабырғасын табыңыз.',
+     num:6, pre:'a₂ =', unit:'см'}
+  ]
+};
+
+/* ================== КҮЙ ================== */
+const S = { name:'', cls:'', variant:0, page:0, ans:{}, leaves:0, away:false, active:false, startedAt:0, endAt:0, timerId:null };
+const $ = id => document.getElementById(id);
+const N = 10;
+
+function parseNum(s){
+  s = String(s==null?'':s).replace(/−/g,'-').replace(/[^0-9.,\/\-]/g,'').replace(/,/g,'.');
+  if (!s) return NaN;
+  if (s.includes('/')){ const [a,b] = s.split('/'); const r = parseFloat(a)/parseFloat(b); return isFinite(r)?r:NaN; }
+  return parseFloat(s);
+}
+const eq = (s,v)=> Math.abs(parseNum(s) - v) < 0.011;
+const answered = i => { const a = S.ans[i]; return a!==undefined && String(a).trim()!==''; };
+
+function render(){
+  const q = VAR[S.variant][S.page];
+  let h = `<div class="task-h"><h2>${S.page+1}-сұрақ</h2><div class="pts">1 балл</div></div>`;
+  h += `<p class="qtext">${q.q}</p>`;
+  if (q.fig) h += `<div class="figwrap">${q.fig()}</div>`;
+  if (q.opts){
+    h += `<div class="opts g2">` + q.opts.map((o,i)=>
+      `<div class="opt ${S.ans[S.page]===i?'sel':''}" data-i="${i}" role="radio" tabindex="0"><span class="mk">${'ABCD'[i]})</span><div class="oc">${o}</div></div>`).join('') + `</div>`;
+  } else {
+    const v = String(S.ans[S.page]||'').replace(/"/g,'&quot;');
+    h += `<div class="ans">${q.pre} <input class="num" id="numIn" value="${v}" inputmode="decimal" autocomplete="off" spellcheck="false"> ${q.unit}</div>`;
+  }
+  $('page').innerHTML = h;
+  $('qnav').innerHTML = Array.from({length:N},(_,i)=>`<button data-p="${i}" class="${i===S.page?'cur':''} ${answered(i)?'done':''}">${i+1}</button>`).join('');
+  $('btnPrev').disabled = S.page===0;
+  $('btnNext').textContent = S.page===N-1 ? 'Аяқтау' : 'Келесі →';
+  window.scrollTo({top:0});
+}
+function refreshNav(){ [...$('qnav').children].forEach((b,i)=>b.classList.toggle('done',answered(i))); }
+
+/* ================== ОҚИҒАЛАР ================== */
+function checkStart(){ $('btnStart').disabled = !($('fName').value.trim().length>=3 && $('fClass').value && $('fVar').value); }
+['fName','fClass','fVar'].forEach(id=>{ $(id).addEventListener('input',checkStart); $(id).addEventListener('change',checkStart); });
+
+$('btnStart').addEventListener('click',()=>{
+  S.name = $('fName').value.trim().replace(/\s+/g,' ');
+  S.cls = $('fClass').value; S.variant = +$('fVar').value;
+  $('start').hidden = true; $('test').hidden = false; $('top').hidden = false;
+  $('who').textContent = `${S.name} · ${S.cls} · ${S.variant}-нұсқа`;
+  S.active = true; S.startedAt = Date.now(); S.endAt = S.startedAt + DURATION*1000;
+  tick(); S.timerId = setInterval(tick, 500);
+  render();
+});
+$('page').addEventListener('click',e=>{
+  const o = e.target.closest('.opt'); if (!o) return;
+  S.ans[S.page] = +o.dataset.i;
+  o.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o));
+  refreshNav();
+});
+$('page').addEventListener('keydown',e=>{
+  if ((e.key==='Enter'||e.key===' ') && e.target.classList.contains('opt')){ e.preventDefault(); e.target.click(); }
+});
+$('page').addEventListener('input',e=>{ if (e.target.id==='numIn'){ S.ans[S.page] = e.target.value; refreshNav(); } });
+$('qnav').addEventListener('click',e=>{ const b = e.target.closest('button'); if (!b) return; S.page = +b.dataset.p; render(); });
+$('btnPrev').addEventListener('click',()=>{ if (S.page>0){ S.page--; render(); } });
+$('btnNext').addEventListener('click',()=>{
+  if (S.page<N-1){ S.page++; render(); return; }
+  const left = Array.from({length:N},(_,i)=>i).filter(i=>!answered(i));
+  modal({ title:'Тестті аяқтау',
+    html: left.length ? `<p>Жауап берілмеген сұрақтар: <b>${left.map(i=>i+1).join(', ')}</b>.</p><p>Тестті аяқтап, нәтижені жібересіз бе?</p>`
+                      : `<p>Барлық сұрақтарға жауап берілді.</p><p>Тестті аяқтап, нәтижені жібересіз бе?</p>`,
+    buttons:[{t:'Оралу',ghost:true},{t:'Аяқтау',fn:()=>finish('Оқушы аяқтады')}] });
+});
+
+/* ================== ТАЙМЕР ================== */
+function tick(){
+  const left = Math.max(0, Math.round((S.endAt - Date.now())/1000));
+  $('timer').textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  $('timer').classList.toggle('low', left<=180);
+  if (left<=0 && S.active) finish('Уақыт бітті');
+}
+
+/* ================== ҚОЙЫНДЫДАН ШЫҒУДЫ БАҚЫЛАУ ================== */
+function goAway(){ if (!S.active || S.away) return; S.away = true; S.leaves++; $('leaves').textContent = `Шығу: ${S.leaves}`; }
+function comeBack(){
+  if (!S.active || !S.away) return;
+  S.away = false;
+  modal({ warn:true, title:'Назар аударыңыз!',
+    html:`<p>Сіз тест бетінен шықтыңыз (қойынды жасырылды немесе басқа терезеге ауыстыңыз).</p>
+          <p>Бұл — <b>${S.leaves}-ші</b> рет. Әр шығу үшін қорытынды баға <b>1 балға төмендетіледі</b>. Барлық шығулар мұғалімге жіберіледі.</p>
+          <p>Тест жалғасуда — уақыт тоқтаған жоқ.</p>`,
+    buttons:[{t:'Түсіндім, жалғастыру'}] });
+}
+document.addEventListener('visibilitychange',()=> document.hidden ? goAway() : comeBack());
+window.addEventListener('blur', goAway);
+window.addEventListener('focus', comeBack);
+window.addEventListener('beforeunload',e=>{ if (S.active){ e.preventDefault(); e.returnValue=''; } });
+
+function modal({title,html,buttons,warn}){
+  $('mbox').className = 'box' + (warn?' warn':'');
+  $('mbox').innerHTML = `<h3>${title}</h3>${html}<div class="acts"></div>`;
+  const acts = $('mbox').querySelector('.acts');
+  buttons.forEach(b=>{
+    const el = document.createElement('button');
+    el.className = 'btn' + (b.ghost?' ghost':''); el.textContent = b.t;
+    el.onclick = ()=>{ $('modal').hidden = true; b.fn && b.fn(); };
+    acts.appendChild(el);
+  });
+  $('modal').hidden = false;
+}
+
+/* ================== БАҒАЛАУ, АЯҚТАУ, ЖІБЕРУ ================== */
+function grade(){
+  return VAR[S.variant].map((q,i)=> q.opts ? (S.ans[i]===q.c ? 1 : 0) : (eq(S.ans[i], q.num) ? 1 : 0));
+}
+function finish(reason){
+  if (!S.active) return;
+  S.active = false; clearInterval(S.timerId); $('modal').hidden = true;
+  const marks = grade();
+  const raw = marks.reduce((a,b)=>a+b,0);
+  const penalty = Math.min(raw, S.leaves*PENALTY);
+  const score = raw - penalty;
+  const sec = Math.min(DURATION, Math.round((Date.now()-S.startedAt)/1000));
+  const duration = `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+
+  const ok = send({ name:S.name, cls:S.cls, variant:S.variant, marks, raw, penalty, score,
+                    max:MAX_SCORE, leaves:S.leaves, duration, reason });
+
+  $('test').hidden = true; $('top').hidden = true;
+  const r = $('result'); r.hidden = false;
+  r.innerHTML = `
+    <div class="doc-head"><div class="kicker">Тест · Геометрия · ${S.cls}</div><h1>Тест тапсырылды</h1>
+      <div class="sub">${S.name} · ${S.variant}-нұсқа</div></div>
+    <div class="res-score">${score} / ${MAX_SCORE}</div>
+    <div class="res-cap">қорытынды балл</div>
+    <table class="res">
+      <tr><th>Сұрақ</th>${marks.map((_,i)=>`<th style="text-align:center">${i+1}</th>`).join('')}</tr>
+      <tr><td>Нәтиже</td>${marks.map(m=>`<td style="text-align:center" class="${m?'ok':'no'}">${m?'✓':'✗'}</td>`).join('')}</tr>
+    </table>
+    <table class="res">
+      <tr><td>Дұрыс жауаптар</td><td class="c">${raw} / ${MAX_SCORE}</td></tr>
+      <tr><td>Тест бетінен шығу саны</td><td class="c">${S.leaves}</td></tr>
+      <tr><td>Айып балл</td><td class="c">−${penalty}</td></tr>
+      <tr><td><b>Қорытынды балл</b></td><td class="c"><b>${score} / ${MAX_SCORE}</b></td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Аяқталу себебі: ${reason}. Жұмсалған уақыт: ${duration}.</p>
+    <div class="sent ${ok?'':'err'}">${ok ? 'Нәтиже мұғалімге жіберілді. Бетті жабуға болады.'
+      : 'Нәтижені жіберу мүмкін болмады. Бұл бетті жаппай, мұғалімге көрсетіңіз.'}</div>`;
+  window.scrollTo({top:0});
+}
+function send(data){
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE')===0) return false;
+  const body = JSON.stringify(data);
+  try{
+    fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
+    return true;
+  }catch(e){
+    try{ return navigator.sendBeacon(SCRIPT_URL, new Blob([body],{type:'text/plain;charset=utf-8'})); }catch(_){ return false; }
+  }
+}
+</script>
+</body>
+</html>
